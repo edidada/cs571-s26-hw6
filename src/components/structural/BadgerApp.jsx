@@ -16,7 +16,7 @@ function BadgerApp() {
   useEffect(() => {
     fetch('https://cs571api.cs.wisc.edu/rest/s26/hw6/chatrooms', {
       headers: {
-        "X-CS571-ID": CS571.getBadgerId(),
+        "X-CS571-ID": window.CS571.getBadgerId(),
       }
     }).then(res => res.json()).then(json => {
       setChatrooms(json)
@@ -33,7 +33,7 @@ function BadgerApp() {
           <Route path="/logout" element={<BadgerLogout />}></Route>
           {
             chatrooms.map(chatroom => {
-              return <Route key={chatroom} path={`chatrooms/${chatroom}`} element={<BadgerChatroom name={chatroom} />} />
+              return <Route key={chatroom} path={`chatrooms/${chatroom}`} element={<BadgerChatroom key={chatroom} name={chatroom} />} />
             })
           }
           <Route path="*" element={<BadgerNoMatch />} />

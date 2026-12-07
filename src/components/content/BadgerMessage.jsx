@@ -1,5 +1,5 @@
 import React from "react"
-import { Card } from "react-bootstrap";
+import { Button, Card } from "react-bootstrap";
 
 function BadgerMessage(props) {
 
@@ -11,6 +11,7 @@ function BadgerMessage(props) {
         <br/>
         <i>{props.poster}</i>
         <p>{props.content}</p>
+        {props.canDelete && <Button variant="danger" disabled={props.busy} onClick={props.onDelete}>Delete</Button>}
     </Card>
 }
 
