@@ -74,6 +74,7 @@ async (page) => {
     await page.setViewportSize({width,height:1000});
     const tops = await page.locator('.row > div').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
     assert(tops.filter(top => Math.abs(top-tops[0])<1).length === columns, `responsive columns ${width}`);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no horizontal overflow ${width}`);
     if ([400,1280].includes(width)) await page.screenshot({path:`output/playwright/chatroom-${width}.png`,fullPage:true});
   }
   const pageLink = number => page.locator('.pagination .page-link').filter({hasText:new RegExp(`^${number}$`)});

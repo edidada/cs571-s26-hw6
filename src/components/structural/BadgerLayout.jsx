@@ -22,7 +22,7 @@ function BadgerLayout(props) {
 
     return (
         <div>
-            <Navbar bg="dark" variant="dark">
+            <Navbar bg="dark" variant="dark" expand="md">
                 <Container>
                     <Navbar.Brand as={Link} to="/">
                         <img
@@ -34,6 +34,8 @@ function BadgerLayout(props) {
                         />{' '}
                         BadgerChat
                     </Navbar.Brand>
+                    <Navbar.Toggle aria-controls="chat-navigation" />
+                    <Navbar.Collapse id="chat-navigation">
                     <Nav className="me-auto">
                         <Nav.Link as={Link} to="/">Home</Nav.Link>
                         {loginStatus ? <Nav.Link as={Link} to="/logout">Logout</Nav.Link> : <>
@@ -46,6 +48,7 @@ function BadgerLayout(props) {
                             }
                         </NavDropdown>
                     </Nav>
+                    </Navbar.Collapse>
                 </Container>
             </Navbar>
             <div style={{ margin: "1rem" }}>
