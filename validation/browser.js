@@ -150,5 +150,5 @@ async (page) => {
   await page.reload();
   await page.getByRole('link',{name:'Logout',exact:true}).waitFor();
   assert(errors.length === 0, `no page errors or React key warnings: ${errors}`);
-  console.log(JSON.stringify({result:'HW6_BROWSER_CHECKS_PASSED',checks,requests,externalWrites:0,api:'explicit local fixtures only'}));
+  return {result:'HW6_BROWSER_CHECKS_PASSED',checks,requests,externalWrites:0,api:'explicit local fixtures only'};
 }
