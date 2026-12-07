@@ -20,7 +20,10 @@ async (page) => {
   let messages = Array.from({length: 5}, (_, i) => ({id: i + 1, poster: i === 0 ? 'Alice' : 'Other', title: `Fixture message ${i + 1}`, content: '<b>Literal fixture content</b>', created: '2026-01-02T03:04:05.000Z', chatroom: roomA}));
   await page.route('https://cs571api.cs.wisc.edu/**', async route => {
     try {
-    const request = route.request(), url = new URL(request.url());
+    const request = route.request();
+    const raw = request.url(), query = raw.split('?')[1] || '';
+    const url = { pathname: raw.split('?')[0], search: query,
+      searchParams: { get: key => decodeURIComponent((query.split('&').find(part => part.split('=')[0] === key) || '=').split('=').slice(1).join('=')) } };
     if (url.pathname.endsWith('badgerguard.js')) return route.fulfill({contentType:'application/javascript',body:'window.CS571={getBadgerId:()=>"fixture-only"};'});
     const method = request.method(), path = url.pathname.split('/').pop();
     requests.push({method,path,query:url.search});
@@ -59,7 +62,7 @@ async (page) => {
     await page.getByRole('heading',{name:`${room} Chatroom`,exact:true}).waitFor();
   };
   await page.goto('__ROOT__');
-  await page.getByRole('link',{name:'Login',exact:true}).waitFor();
+  await page.getByRole('link',{name:'Login',exact:true}).waitFor().catch(async error => { await page.screenshot({path:'output/playwright/failure.png',fullPage:true}); throw new Error(JSON.stringify({cause:error.message,errors,body:await page.locator('body').innerText()})); });
   assert(await page.getByRole('link',{name:'Logout',exact:true}).count() === 0, 'logged out navigation');
   await openRoom(roomA);
   await page.getByRole('heading',{name:'Fixture message 1',exact:true}).waitFor();
