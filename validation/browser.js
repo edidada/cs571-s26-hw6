@@ -19,6 +19,7 @@ async (page) => {
   let session = null, nextId = 100;
   let messages = Array.from({length: 5}, (_, i) => ({id: i + 1, poster: i === 0 ? 'Alice' : 'Other', title: `Fixture message ${i + 1}`, content: '<b>Literal fixture content</b>', created: '2026-01-02T03:04:05.000Z', chatroom: roomA}));
   await page.route('https://cs571api.cs.wisc.edu/**', async route => {
+    try {
     const request = route.request(), url = new URL(request.url());
     if (url.pathname.endsWith('badgerguard.js')) return route.fulfill({contentType:'application/javascript',body:'window.CS571={getBadgerId:()=>"fixture-only"};'});
     const method = request.method(), path = url.pathname.split('/').pop();
@@ -48,6 +49,7 @@ async (page) => {
       messages = messages.filter(m => m.id !== id);data = {};
     } else throw new Error(`Unexpected fixture request ${method} ${url}`);
     await route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
+    } catch (error) { errors.push('Fixture handler: ' + error.message); console.log('FIXTURE_ERROR',error.message); await route.fulfill({status:500,contentType:'application/json',body:'{}'}); }
   });
   const alertIs = async expected => assert(await page.evaluate(() => window.__alerts.pop()) === expected, `alert: ${expected}`);
   const submit = async name => page.getByRole('button',{name,exact:true}).click();

@@ -44,7 +44,7 @@ jobs:
           source = source.replace('__ROOT__', 'http://127.0.0.1:8765')
           Path('/tmp/hw6-browser.js').write_text(source)
           PY
-          playwright-cli run-code "$(cat /tmp/hw6-browser.js)" | tee output/playwright/browser.log
+          playwright-cli run-code "$(cat /tmp/hw6-browser.js)" 2>&1 | tee output/playwright/browser.log
           grep -q '^### Result' output/playwright/browser.log
           grep -q HW6_BROWSER_CHECKS_PASSED output/playwright/browser.log
           if grep -q '^### Error' output/playwright/browser.log; then exit 1; fi
@@ -57,3 +57,4 @@ jobs:
           path: |
             output/playwright/
             build.log
+            .playwright-cli/
