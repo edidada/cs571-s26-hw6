@@ -86,6 +86,7 @@ async (page) => {
   await page.getByText('There are no messages on  this page yet.',{exact:true}).waitFor();
   assert((await page.locator('.page-item.active').innerText()).startsWith('1'), 'room change resets pagination');
   await page.getByRole('link',{name:'Register',exact:true}).click();
+  await page.getByLabel('Repeat PIN',{exact:true}).waitFor();
   assert(await page.locator('form input').count() === 3, 'registration field count');
   assert(await page.locator('form input[type=password]').count() === 2, 'both registration PINs masked');
   await submit('Register'); await alertIs('You must provide both a username and pin!');
@@ -129,6 +130,7 @@ async (page) => {
   await page.getByText('You have been successfully logged out.',{exact:true}).waitFor();
   assert(await page.evaluate(() => sessionStorage.getItem('badgerchat-user')) === null, 'logout clears storage');
   await page.getByRole('link',{name:'Login',exact:true}).click();
+  await page.getByLabel('PIN',{exact:true}).waitFor();
   assert(await page.locator('form input').count() === 2 && await page.locator('form input[type=password]').count() === 1, 'login fields ordered and PIN masked');
   await submit('Login'); await alertIs('You must provide both a username and pin!');
   await page.getByLabel('Username',{exact:true}).fill('alice');
